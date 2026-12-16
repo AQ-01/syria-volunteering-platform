@@ -1,6 +1,7 @@
+import { randomBytes, scryptSync } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { StoreData } from './types';
+import type { StoreData, User } from './types';
 
 /**
  * Data-access boundary.
@@ -18,7 +19,7 @@ class Store {
   private filePath: string;
 
   constructor() {
-    this.memoryOnly = process.env.STORE_MEMORY === '1' || process.env.VITEST === 'true' || process.env.NODE_ENV === 'test';
+    this.memoryOnly = process.env.STORE_MEMORY === '1' || process.env.NETLIFY === 'true' || process.env.VITEST === 'true' || process.env.NODE_ENV === 'test';
     this.filePath = process.env.DATA_FILE ?? join(process.cwd(), '.data', 'db.json');
     this.data = this.load();
   }
@@ -69,7 +70,7 @@ function seedData(): StoreData {
   const orgHealth = '11111111-1111-4111-8111-111111111111';
   const orgEdu = '22222222-2222-4222-8222-222222222222';
   const orgPending = '33333333-3333-4333-8333-333333333333';
-  return {
+  const data: StoreData = {
     users: [], volunteerProfiles: [], sessions: [],
     organizations: [
       { id: orgHealth, nameAr: 'مبادرة الصحة للجميع', nameEn: 'Health for All Initiative', governorate: 'aleppo', registrationDocUrl: '', verificationStatus: 'approved', contactChannels: { whatsapp: 'https://wa.me/963900000000', email: 'hello@healthforall.example.org' }, createdAt: now, updatedAt: now },
@@ -94,4 +95,71 @@ function seedData(): StoreData {
     ],
     rewardRedemptions: [], messages: [], reports: [], auditLogs: [],
   };
+  applyEnvSeed(data);
+  return data;
+}
+
+/**
+ * Serverless/demo seeding from environment variables (e.g. Netlify, where the
+ * filesystem is ephemeral). Passwords come ONLY from SEED_* env vars; this is
+ * a no-op locally and in tests when they are unset. Hashing is synchronous
+ * scrypt (verifyPassword accepts the `scrypt$…` format) because store
+ * construction is synchronous at cold start. Note: on serverless the whole
+ * store is per-instance memory — seeded accounts reappear on every cold
+ * start, but data created at runtime does not persist across instances
+ * (production persistence is PostgreSQL — see GOVERNMENT_BRIEFING.md §11).
+ */
+function applyEnvSeed(data: StoreData) {
+  const adminPw = process.env.SEED_ADMIN_PASSWORD;
+  const orgPw = process.env.SEED_ORG_PASSWORD;
+  const volPw = process.env.SEED_VOLUNTEER_PASSWORD;
+  if (!adminPw && !orgPw && !volPw) return;
+  const now = new Date().toISOString();
+  const adminId = 'a0000000-0000-4000-8000-000000000001';
+  const orgUserId = 'a0000000-0000-4000-8000-000000000002';
+  const volId = 'a0000000-0000-4000-8000-000000000003';
+  const orgHealthId = '11111111-1111-4111-8111-111111111111';
+  const hash = (pw: string) => {
+    const salt = randomBytes(16).toString('hex');
+    return `scrypt$${salt}$${scryptSync(pw, salt, 64).toString('hex')}`;
+  };
+  const mkUser = (id: string, email: string, pw: string, role: User['role']): User => ({
+    id, email: email.toLowerCase(), passwordHash: hash(pw), role,
+    isVerified: true, mfaEnabled: false, failedLoginAttempts: 0, lockedUntil: null,
+    createdAt: now, updatedAt: now,
+  });
+  if (adminPw) data.users.push(mkUser(adminId, process.env.SEED_ADMIN_EMAIL ?? 'admin@example.org', adminPw, 'platform_admin'));
+  if (orgPw) {
+    data.users.push(mkUser(orgUserId, process.env.SEED_ORG_EMAIL ?? 'org@example.org', orgPw, 'org_admin'));
+    data.organizationMembers.push({ orgId: orgHealthId, userId: orgUserId, memberRole: 'owner' });
+    data.volunteerProfiles.push({
+      userId: orgUserId, fullName: 'Demo Organization Owner', governorate: 'aleppo', bio: '',
+      skills: [], passportSlug: 'demo-organization-owner-netlify', isPublic: false, totalVerifiedHours: 0,
+    });
+  }
+  if (volPw) {
+    const verifierId = orgPw ? orgUserId : adminPw ? adminId : null;
+    data.users.push(mkUser(volId, process.env.SEED_VOLUNTEER_EMAIL ?? 'volunteer@example.org', volPw, 'volunteer'));
+    data.volunteerProfiles.push({
+      userId: volId, fullName: 'Demo Volunteer', governorate: 'aleppo', bio: 'Seeded demo volunteer.',
+      skills: ['first_aid', 'logistics'], passportSlug: 'demo-volunteer-netlify',
+      isPublic: true, totalVerifiedHours: verifierId ? 4 : 0,
+    });
+    if (verifierId) {
+      const appId = 'a0000000-0000-4000-8000-000000000004';
+      const attId = 'a0000000-0000-4000-8000-000000000005';
+      data.applications.push({
+        id: appId, opportunityId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', volunteerId: volId,
+        status: 'accepted', note: 'Seeded demo application (serverless)', createdAt: now, updatedAt: now,
+      });
+      data.attendanceLogs.push({
+        id: attId, applicationId: appId, verifiedBy: verifierId, verifiedHours: 4,
+        status: 'completed', verifiedAt: now, pointsAwarded: 55,
+      });
+      data.pointsLedger.push({
+        id: 'a0000000-0000-4000-8000-000000000006', userId: volId, delta: 55,
+        reason: 'shift_completed', referenceId: attId, createdAt: now,
+      });
+    }
+  }
 }
