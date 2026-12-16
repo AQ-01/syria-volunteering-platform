@@ -1,0 +1,58 @@
+{
+  "app": { "name": "تطوع سوريا", "tagline": "منصة موثّقة لكل فرص التطوع في سوريا" },
+  "nav": { "home": "الرئيسية", "opportunities": "الفرص", "rewards": "المكافآت", "dashboard": "لوحتي", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج", "language": "English" },
+  "home": {
+    "heroTitle": "تطوّع حيث تُحتاج أكثر",
+    "heroSub": "فرص موثّقة من منظمات ومبادرات في المحافظات الأربع عشرة — وكل ساعة موثّقة تدخل في جواز تطوّعك ونقاطك.",
+    "browse": "تصفّح الفرص", "join": "انضم كمتطوع",
+    "openOpportunities": "فرصة مفتوحة", "organizations": "منظمة موثّقة", "volunteers": "متطوع مسجّل", "verifiedHours": "ساعة موثّقة",
+    "howTitle": "كيف يعمل؟", "step1": "تصفّح وطبّق", "step1Text": "ابحث بحسب المحافظة أو التصنيف أو التوقيت، وراسل المنظمة داخل المنصة دون كشف رقمك.",
+    "step2": "شارك وحضُر", "step2Text": "تُقبل من المنظمة، ثم تُوثَّق مشاركتك فعلياً من المنظمة نفسها.",
+    "step3": "اكسب ووثّق", "step3Text": "تُضاف الساعات الموثّقة إلى جوازك الرقمي وتتحول إلى نقاط قابلة للاستبدال بمكافآت."
+  },
+  "opportunities": {
+    "title": "مركز استكشاف الفرص", "subtitle": "كل الفرص النشطة عبر سوريا والشتيات — تُرشّف تلقائياً عند انتهائها أو امتلائها.",
+    "searchPlaceholder": "ابحث بالعنوان أو المهارة…", "allGovernorates": "كل المحافظات", "allCategories": "كل التصنيفات",
+    "allCommitments": "كل أنواع الالتزام", "one_time": "مرة واحدة", "recurring": "متكرر", "remote_commitment": "عن بُعد",
+    "verifiedOnly": "منظمات موثّقة فقط", "apply": "تقدّم الآن", "view": "التفاصيل", "remote": "عن بُعد",
+    "spotsLeft": "مقعد متاح", "starts": "يبدأ", "ends": "ينتهي", "noResults": "لا توجد فرص مطابقة لعوامل التصفية.",
+    "requiredSkills": "المهارات المطلوبة", "capacity": "السعة", "messageOrg": "راسل المنظمة", "report": "الإبلاغ",
+    "contactReveal": "إظهار وسائل التواصل", "applied": "تم إرسال طلبك", "loginToApply": "سجّل الدخول للتقديم",
+    "verifiedOrg": "منظمة موثّقة", "about": "عن الفرصة", "organization": "المنظمة"
+  },
+  "auth": {
+    "loginTitle": "تسجيل الدخول", "registerTitle": "إنشاء حساب جديد", "email": "البريد الإلكتروني", "password": "كلمة المرور",
+    "fullName": "الاسم الكامل", "governorate": "المحافظة", "accountType": "نوع الحساب", "volunteer": "متطوع",
+    "organization": "منظمة / مبادرة", "orgNameAr": "اسم المنظمة (بالعربية)", "orgNameEn": "اسم المنظمة (بالإنجليزية)",
+    "skills": "مهاراتك (افصل بفاصلة)", "bio": "نبذة قصيرة", "createAccount": "إنشاء الحساب", "loginButton": "دخول",
+    "noAccount": "ليس لديك حساب؟", "haveAccount": "لديك حساب بالفعل؟", "registerLink": "إنشاء حساب", "loginLink": "تسجيل الدخول",
+    "orgNote": "ستُفعَّل المنظمة بعد مراجعة الإدارة لطلب اعتمادها."
+  },
+  "dashboard": {
+    "title": "لوحتي", "myApplications": "طلباتي", "messages": "رسائلي", "passport": "جواز التطوع", "points": "نقاطي",
+    "redeem": "استبدال", "patternHours": "ساعات موثّقة", "completed": "مكتملة", "noApplications": "لا توجد طلبات بعد.",
+    "publicPassport": "جوازي العام", "makePublic": "إظهار الجواز علناً", "makePrivate": "إخفاء الجواز",
+    "printPassport": "طباعة الجواز", "verifyTitle": "تحقق من الجواز", "verifyExplainer": "امسح الرمز أو شارك الرابط للتحقق من الأصالة.",
+    "status_pending": "بانتظار الرد", "status_accepted": "تم القبول", "status_waitlisted": "قائمة انتظار", "status_rejected": "رفض", "status_withdrawn": "منسحب",
+    "withdraw": "انسحاب", "messagePlaceholder": "اكتب رسالتك…", "send": "إرسال", "backToOpportunity": "العودة للفرصة"
+  },
+  "passport": {
+    "title": "جواز التطوع الرقمي", "verifiedHours": "ساعات موثّقة", "completedOpportunities": "فرصة مكتملة",
+    "skills": "المهارات", "endorsements": "جهات اعتمدت المشاركة", "publicNote": "هذا الجواز عام ويعرض المعلومات التي وافق صاحبها على مشاركتها فقط.",
+    "notFound": "لم يُعثر على جواز عام بهذا الرابط."
+  },
+  "rewards": { "title": "كتالوج المكافآت", "yourBalance": "رصيدك", "points": "نقطة", "redeem": "استبدال", "outOfStock": "نفدت", "redeemed": "تم الاستبدال — بانتظار التسليم" },
+  "org": {
+    "title": "بوابة المنظمة", "createOpportunity": "نشر فرصة جديدة", "myOpportunities": "فرصي", "applicants": "المتقدمون",
+    "accept": "قبول", "waitlist": "انتظار", "reject": "رفض", "verifyAttendance": "توثيق الحضور", "hours": "الساعات الموثّقة",
+    "complete": "مكتمل", "noShow": "غياب", "pendingApproval": "بانتظار اعتماد الإدارة قبل النشر العلني.",
+    "titleAr": "العنوان (عربية)", "titleEn": "العنوان (إنجليزية)", "descriptionAr": "الوصف (عربية)", "descriptionEn": "الوصف (إنجليزية)",
+    "category": "التصنيف", "commitment": "الالتزام", "capacity": "السعة", "startsAt": "يبدأ", "endsAt": "ينتهي", "locationDetail": "الموقع التفصيلي", "requiredSkills": "المهارات المطلوبة (بفاصلة)", "publish": "نشر", "draft": "مسودة"
+  },
+  "admin": {
+    "title": "لوحة الإدارة", "organizations": "المنظمات", "reports": "البلاغات", "auditLogs": "سجل التدقيق", "rewards": "المكافآت",
+    "approve": "اعتماد", "suspend": "تعليق", "pending": "قيد المراجعة", "approved": "معتمدة", "suspended": "معلّقة",
+    "costPoints": "التكلفة (نقاط)", "stock": "المخزون", "createReward": "إضافة مكافأة", "resolve": "معالجة", "dismiss": "رفض البلاغ"
+  },
+  "common": { "loading": "جارٍ التحميل…", "save": "حفظ", "cancel": "إلغاء", "back": "رجوع", "errorGeneric": "حدث خطأ، حاول مجدداً." }
+}

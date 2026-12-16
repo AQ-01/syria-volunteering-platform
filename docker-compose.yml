@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: syria_volunteering
+      POSTGRES_USER: volunteering
+      # Local dev only — override in production via secrets manager.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-only-change-me}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data", "./drizzle/0000_init.sql:/docker-entrypoint-initdb.d/0000_init.sql:ro"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  pgdata:

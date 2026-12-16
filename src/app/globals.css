@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-syria-loaded), var(--font-syria-arabic);
+  background: var(--syria-surface-canvas);
+  color: var(--syria-text-primary);
+}
+[dir='rtl'], [dir='ltr'] { text-align: start; }
+.skeleton { animation: pulse 1.6s ease-in-out infinite; background: var(--syria-wheat-cream); border-radius: var(--radius-md); min-height: 1rem; }
+@keyframes pulse { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--syria-forest-light); outline-offset: 2px;
+}

@@ -1,0 +1,58 @@
+{
+  "app": { "name": "Syria Volunteering", "tagline": "One verified platform for every volunteering opportunity in Syria" },
+  "nav": { "home": "Home", "opportunities": "Opportunities", "rewards": "Rewards", "dashboard": "My Dashboard", "login": "Log in", "register": "Sign up", "logout": "Log out", "language": "العربية" },
+  "home": {
+    "heroTitle": "Volunteer where it matters most",
+    "heroSub": "Verified opportunities from organizations and initiatives across all 14 governorates — every verified hour lands in your Volunteer Passport and points balance.",
+    "browse": "Browse opportunities", "join": "Join as a volunteer",
+    "openOpportunities": "Open opportunities", "organizations": "Verified organizations", "volunteers": "Registered volunteers", "verifiedHours": "Verified hours",
+    "howTitle": "How it works", "step1": "Browse & apply", "step1Text": "Filter by governorate, category or commitment, and message the organization in-app without exposing your phone number.",
+    "step2": "Show up", "step2Text": "Get accepted by the organization, then have your attendance verified by the organization itself.",
+    "step3": "Earn & prove it", "step3Text": "Verified hours enter your digital passport and convert into points redeemable for rewards."
+  },
+  "opportunities": {
+    "title": "Opportunity Discovery Hub", "subtitle": "Every active opportunity across Syria and the diaspora — auto-archived when expired or filled.",
+    "searchPlaceholder": "Search by title or skill…", "allGovernorates": "All governorates", "allCategories": "All categories",
+    "allCommitments": "All commitment types", "one_time": "One-time", "recurring": "Recurring", "remote_commitment": "Remote",
+    "verifiedOnly": "Verified organizations only", "apply": "Apply now", "view": "Details", "remote": "Remote",
+    "spotsLeft": "spots left", "starts": "Starts", "ends": "Ends", "noResults": "No opportunities match these filters.",
+    "requiredSkills": "Required skills", "capacity": "Capacity", "messageOrg": "Message organization", "report": "Report",
+    "contactReveal": "Show contact channels", "applied": "Application submitted", "loginToApply": "Log in to apply",
+    "verifiedOrg": "Verified organization", "about": "About this opportunity", "organization": "Organization"
+  },
+  "auth": {
+    "loginTitle": "Log in", "registerTitle": "Create a new account", "email": "Email", "password": "Password",
+    "fullName": "Full name", "governorate": "Governorate", "accountType": "Account type", "volunteer": "Volunteer",
+    "organization": "Organization / Initiative", "orgNameAr": "Organization name (Arabic)", "orgNameEn": "Organization name (English)",
+    "skills": "Your skills (comma-separated)", "bio": "Short bio", "createAccount": "Create account", "loginButton": "Log in",
+    "noAccount": "No account yet?", "haveAccount": "Already have an account?", "registerLink": "Sign up", "loginLink": "Log in",
+    "orgNote": "Organizations are activated after a platform admin reviews the verification request."
+  },
+  "dashboard": {
+    "title": "My Dashboard", "myApplications": "My applications", "messages": "Messages", "passport": "Volunteer Passport", "points": "My points",
+    "redeem": "Redeem", "patternHours": "Verified hours", "completed": "Completed", "noApplications": "No applications yet.",
+    "publicPassport": "My public passport", "makePublic": "Make passport public", "makePrivate": "Make passport private",
+    "printPassport": "Print passport", "verifyTitle": "Verify passport", "verifyExplainer": "Scan the code or share the link to confirm authenticity.",
+    "status_pending": "Pending", "status_accepted": "Accepted", "status_waitlisted": "Waitlisted", "status_rejected": "Rejected", "status_withdrawn": "Withdrawn",
+    "withdraw": "Withdraw", "messagePlaceholder": "Write your message…", "send": "Send", "backToOpportunity": "Back to opportunity"
+  },
+  "passport": {
+    "title": "Digital Volunteer Passport", "verifiedHours": "Verified hours", "completedOpportunities": "Completed opportunities",
+    "skills": "Skills", "endorsements": "Endorsing organizations", "publicNote": "This is a public passport showing only information its owner approved for sharing.",
+    "notFound": "No public passport found at this link."
+  },
+  "rewards": { "title": "Rewards catalog", "yourBalance": "Your balance", "points": "points", "redeem": "Redeem", "outOfStock": "Out of stock", "redeemed": "Redeemed — awaiting fulfilment" },
+  "org": {
+    "title": "Organization Portal", "createOpportunity": "Publish a new opportunity", "myOpportunities": "My opportunities", "applicants": "Applicants",
+    "accept": "Accept", "waitlist": "Waitlist", "reject": "Reject", "verifyAttendance": "Verify attendance", "hours": "Verified hours",
+    "complete": "Completed", "noShow": "No-show", "pendingApproval": "Awaiting admin approval before you can publish publicly.",
+    "titleAr": "Title (Arabic)", "titleEn": "Title (English)", "descriptionAr": "Description (Arabic)", "descriptionEn": "Description (English)",
+    "category": "Category", "commitment": "Commitment", "capacity": "Capacity", "startsAt": "Starts", "endsAt": "Ends", "locationDetail": "Location detail", "requiredSkills": "Required skills (comma-separated)", "publish": "Publish", "draft": "Save as draft"
+  },
+  "admin": {
+    "title": "Admin Console", "organizations": "Organizations", "reports": "Reports", "auditLogs": "Audit logs", "rewards": "Rewards",
+    "approve": "Approve", "suspend": "Suspend", "pending": "Pending", "approved": "Approved", "suspended": "Suspended",
+    "costPoints": "Cost (points)", "stock": "Stock", "createReward": "Add reward", "resolve": "Mark reviewed", "dismiss": "Dismiss"
+  },
+  "common": { "loading": "Loading…", "save": "Save", "cancel": "Cancel", "back": "Back", "errorGeneric": "Something went wrong, please try again." }
+}

@@ -1,0 +1,38 @@
+# Security Audit — Syria Volunteering Platform (Spec Phase 6)
+
+Date: 2026-12-16 · Scope: application code in this repository, local/demo runtime, Postgres migration.
+Method: code review against spec §7 checklist + automated tests (`npm test`, 21 passing) + production build + HTTP smoke test (21/21 checks) + `npm audit`.
+
+## Checklist evidence (spec §7)
+
+| Requirement | Implementation | Evidence |
+| :--- | :--- | :--- |
+| **Zero client trust** | Identity/role derived only from the server session (`src/lib/api.ts#getActorFromRequest`, `services.ts`). Points/hours computed only in `verifyAttendance`. Strict `z.strictObject` zod schemas reject unknown fields (`src/lib/validation.ts`). | Test: attendance payload with `points: 99999` → HTTP 400 (smoke) and schema unit tests; register payload with `role: platform_admin` rejected. |
+| **No backdoors / hardcoded secrets** | No default credentials in code. Demo accounts come from `SEED_*` env vars or locally generated passwords written to git-ignored `.data/credentials.local.txt`. Secrets only via env (`DATABASE_URL`, `SESSION_SECRET`, `IP_HASH_SALT`); `.env.example` contains placeholders only. | `grep` for password/secret literals in `src/` — none (only the words in comments). |
+| **SQL injection** | No string SQL in app code. Production path uses Drizzle parameterized builder (`src/db/client.ts`, `src/db/schema.ts`); local adapter is typed in-memory/JSON records, never query strings. | Code review; no `raw(`/interpolated SQL in `src/lib`, `src/db`. |
+| **XSS** | React escaping everywhere; `dangerouslySetInnerHTML` **absent** (grep-verified). Write-time sanitisation `sanitizeText` + `escapeHtml` (`src/lib/security.ts`). Strict CSP/HSTS headers in `next.config.ts`. | Grep: 0 uses of `dangerouslySetInnerHTML`/`innerHTML`/`eval`. |
+| **CSRF & session security** | Opaque random session tokens; only SHA-256 hash stored server-side (`sessions`). Cookie: `HttpOnly`, `SameSite=Lax`, `Secure` in production, 7-day expiry, rotated on login, deleted on logout. Account lockout: 5 failed logins → 15 min lock. | Auth integration tests (lockout), smoke login cookie check. Passwords: Argon2id via `@node-rs/argon2` with scrypt fallback. |
+| **IDOR prevention** | Every mutating service re-checks ownership: org members only for their org's opportunities/applications/attendance; volunteers only their own applications/profile; admin-only org approval, report resolution, reward creation, audit log listing. | Integration tests: org B cannot accept/verify org A's application; volunteer cannot verify own attendance or publish opportunities. |
+| **PII protection** | Audit logs store salted SHA-256 IP hashes, never raw IPs. Public serializers omit password hashes entirely (`passwordHash` never appears under `src/app`). `/api/passport/[slug]` and `/verify/[slug]` return only owner-approved public fields — smoke-verified no `@example.org` email leaks. Contact channels never included in public opportunity payloads; revealed only via authenticated, rate-limited, policy-checked endpoint. | Smoke checks + grep. |
+| **Atomic points/redemptions** | `store.transaction()` deep-clone/rollback semantics locally; attendance writes log+ledger+passport hours+audit together, with duplicate-completed and ≤12h/shift, ≤16h/day caps before mutation. Redemption re-checks balance & stock inside the transaction. Postgres migration adds a partial unique index (one completed attendance per application) and RLS; production Drizzle implementation must keep `SELECT … FOR UPDATE` on the reward row (documented in migration). | Ledger integration tests: duplicate verify rejected with balance unchanged; insufficient-balance redeem leaves stock/balance untouched. |
+| **Rate limiting** | In-memory limiters: login 10/15min, register 5/hr, messages 30/min, apply 20/min, contact reveal 10/min, plus per-user keys. Swap for Redis (interface in `security.ts`, compose file provided) at scale. | Unit test of limiter behaviour. |
+| **Security headers** | CSP (`default-src 'self'`, `frame-ancestors 'none'`), HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, restrictive `Permissions-Policy` — set for all routes in `next.config.ts`. | Build/config review. |
+| **Audit logging** | Sensitive actions (register/login/logout, opportunity create/status, application status, attendance verify, message send, report create/resolve, reward redeem/create, org verification, profile update) append `audit_logs` with actor, action, target, metadata, hashed IP. | Integration test asserts `attendance.verify` audit row; admin dashboard lists logs. |
+
+## Automated verification results
+
+- `npm run typecheck` — **pass** (`tsc --noEmit`, strict).
+- `npm test` — **21/21 pass** (points math & caps; password hashing; sanitisation; IP hashing; rate limiter; strict-schema zero-trust rejections; RBAC/IDOR; atomic attendance→points→passport; duplicate application/attendance guards; contact-reveal policy; public-passport privacy; atomic redemption; messaging threads; auto-archive; register duplicate-email; login lockout).
+- `npm run build` — **pass** (Next 15.5, all routes server-rendered, ~103 kB first-load JS shared).
+- HTTP smoke test (`scripts/smoke-test.mjs` against `next start`) — **21/21 pass**: health, `/` → `/ar` redirect, AR RTL + EN LTR rendering, filter behaviour, no contact channels in public payloads, login/session, public passport API privacy, `/verify/[slug]`, QR passport page, strict-schema 400 on client-supplied points, dashboard auth guard.
+- `npm audit --audit-level=high` — **pass at high/critical (0)**. Remaining: 4 moderate advisories, all `esbuild ≤0.24.2` reachable only through dev-only `drizzle-kit` (`@esbuild-kit/*`); not shipped in the production bundle. (Fixed during audit: Vitest/tinypool criticals via Vitest 5 upgrade; Next's bundled PostCSS high via an npm `overrides` pin to the patched release.)
+
+## Known residuals / production requirements (honest boundaries)
+
+1. **Database**: the runnable local adapter is `src/lib/store.ts` (JSON/memory). The production PostgreSQL path is fully specified — Drizzle schema (`src/db/schema.ts`), migration with constraints + RLS policies (`drizzle/0000_init.sql`), `docker-compose.yml` — but a live Postgres was not available in this environment, so the PG runtime path is **not** exercised end-to-end here. Before production: run the migration, implement the Drizzle repository behind the service layer, set `app.user_id`/`app.role` per transaction for RLS, and re-run tests against PG.
+2. **Rate limiting & sessions** are single-process in-memory; use Redis + the PG `sessions` table for multi-instance.
+3. **MFA/TOTP**: schema fields exist (`mfa_enabled`); TOTP enrollment flow is not implemented in this build — planned Phase 6 follow-up for org/admin accounts.
+4. **Lint/format CI**: CI (`.github/workflows/ci.yml`) gates on typecheck + tests + build + audit. ESLint/Prettier configs from spec §6.3 are not yet wired.
+5. **Design tokens**: Figma Variables export requires a Figma token (unavailable here); tokens were extracted from the published Syrian visual identity instead — see `DESIGN_TOKENS.md`. Re-sync is a one-file swap.
+6. **Email/OTP, file upload for registration docs, shift QR check-in**: data fields/flows are modeled (`registrationDocUrl`, attendance verification API) but upload/OTP/QR-scanner UIs are out of this build's scope.
+7. Install-script warnings (`@swc/core`, `esbuild`, `@parcel/watcher`) are from the sandbox npm policy blocking postinstall scripts; the platform binaries ship via optional dependencies and the build/tests pass without them. Review your own registry policy before `npm install-scripts approve`.
