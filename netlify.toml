@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
   publish = ".next"
+  # Demo account emails are non-sensitive identifiers documented in .env.example;
+  # their SEED_*_PASSWORD counterparts remain fully secret-scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SEED_ADMIN_EMAIL,SEED_ORG_EMAIL,SEED_VOLUNTEER_EMAIL"
 
 [build.environment]
   NODE_VERSION = "22"
