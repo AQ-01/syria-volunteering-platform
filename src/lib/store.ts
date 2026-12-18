@@ -128,9 +128,9 @@ function applyEnvSeed(data: StoreData) {
     isVerified: true, mfaEnabled: false, failedLoginAttempts: 0, lockedUntil: null,
     createdAt: now, updatedAt: now,
   });
-  if (adminPw) data.users.push(mkUser(adminId, process.env.SEED_ADMIN_EMAIL ?? 'admin@example.org', adminPw, 'platform_admin'));
+  if (adminPw) data.users.push(mkUser(adminId, process.env.SEED_ADMIN_EMAIL ?? 'admin@example.com', adminPw, 'platform_admin'));
   if (orgPw) {
-    data.users.push(mkUser(orgUserId, process.env.SEED_ORG_EMAIL ?? 'org@example.org', orgPw, 'org_admin'));
+    data.users.push(mkUser(orgUserId, process.env.SEED_ORG_EMAIL ?? 'org@example.com', orgPw, 'org_admin'));
     data.organizationMembers.push({ orgId: orgHealthId, userId: orgUserId, memberRole: 'owner' });
     data.volunteerProfiles.push({
       userId: orgUserId, fullName: 'Demo Organization Owner', governorate: 'aleppo', bio: '',
@@ -139,7 +139,7 @@ function applyEnvSeed(data: StoreData) {
   }
   if (volPw) {
     const verifierId = orgPw ? orgUserId : adminPw ? adminId : null;
-    data.users.push(mkUser(volId, process.env.SEED_VOLUNTEER_EMAIL ?? 'volunteer@example.org', volPw, 'volunteer'));
+    data.users.push(mkUser(volId, process.env.SEED_VOLUNTEER_EMAIL ?? 'volunteer@example.com', volPw, 'volunteer'));
     data.volunteerProfiles.push({
       userId: volId, fullName: 'Demo Volunteer', governorate: 'aleppo', bio: 'Seeded demo volunteer.',
       skills: ['first_aid', 'logistics'], passportSlug: 'demo-volunteer-netlify',

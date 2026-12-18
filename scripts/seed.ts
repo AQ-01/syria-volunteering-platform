@@ -24,9 +24,9 @@ function passwordFor(envName: string, generated: Record<string, string>, label: 
 
 async function main() {
   const generated: Record<string, string> = {};
-  const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? 'admin@example.org').toLowerCase();
-  const orgEmail = (process.env.SEED_ORG_EMAIL ?? 'org@example.org').toLowerCase();
-  const volunteerEmail = (process.env.SEED_VOLUNTEER_EMAIL ?? 'volunteer@example.org').toLowerCase();
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? 'admin@example.com').toLowerCase();
+  const orgEmail = (process.env.SEED_ORG_EMAIL ?? 'org@example.com').toLowerCase();
+  const volunteerEmail = (process.env.SEED_VOLUNTEER_EMAIL ?? 'volunteer@example.com').toLowerCase();
 
   let admin = store.data.users.find((u) => u.email === adminEmail);
   if (!admin) {

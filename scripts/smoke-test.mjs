@@ -51,7 +51,8 @@ if (existsSync(credsPath)) {
     const m = l.match(/\(([^)]+)\):\s*(\S+)/); return m ? [m[1], m[2]] : [l, ''];
   }));
   const jar = new Map();
-  const login = await jarFetch(`${base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'volunteer@example.org', password: creds['volunteer@example.org'] }) }, jar);
+  const volEmail = Object.keys(creds).find((k) => k.startsWith('volunteer@')) ?? 'volunteer@example.com';
+  const login = await jarFetch(`${base}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: volEmail, password: creds[volEmail] }) }, jar);
   check('Volunteer login sets session cookie', login.status === 200 && jar.has('sv_session'), `status ${login.status}`);
   const me = await jarFetch(`${base}/api/auth/me`, {}, jar).then((r) => r.json());
   check('GET /api/auth/me returns volunteer', me.user?.role === 'volunteer', me.user?.email ?? '');
@@ -60,7 +61,7 @@ if (existsSync(credsPath)) {
   const slug = db.volunteerProfiles.find((p) => p.isPublic)?.passportSlug;
   if (slug) {
     const pub = await (await fetch(`${base}/api/passport/${slug}`)).json();
-    check('Public passport API exposes only public fields', pub.passport && !JSON.stringify(pub).includes('@example.org') && pub.passport.totalVerifiedHours === 4, `hours=${pub.passport?.totalVerifiedHours}`);
+    check('Public passport API exposes only public fields', pub.passport && !JSON.stringify(pub).includes('@example.') && pub.passport.totalVerifiedHours === 4, `hours=${pub.passport?.totalVerifiedHours}`);
     const verify = await fetch(`${base}/verify/${slug}`);
     check('GET /verify/[slug] renders verification page', verify.status === 200, `status ${verify.status}`);
     const passportPage = await fetch(`${base}/ar/passport/${slug}`);

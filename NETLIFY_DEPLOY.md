@@ -26,11 +26,11 @@ The app is Netlify-ready: `netlify.toml` builds the Next.js app with
 
 | Variable | Value |
 | :--- | :--- |
-| `SEED_ADMIN_EMAIL` | `admin@example.org` |
+| `SEED_ADMIN_EMAIL` | the demo admin address configured in Netlify (same address as in your local credentials file) |
 | `SEED_ADMIN_PASSWORD` | secret — stored locally in `.data/netlify-credentials.local.txt` (git-ignored), rotate after first login |
-| `SEED_ORG_EMAIL` | `org@example.org` |
+| `SEED_ORG_EMAIL` | the demo organization address configured in Netlify (same as above) |
 | `SEED_ORG_PASSWORD` | secret — same local file |
-| `SEED_VOLUNTEER_EMAIL` | `volunteer@example.org` |
+| `SEED_VOLUNTEER_EMAIL` | the demo volunteer address configured in Netlify (same as above) |
 | `SEED_VOLUNTEER_PASSWORD` | secret — same local file (volunteer is seeded with 4 verified hours / 55 points, public passport `demo-volunteer-netlify`) |
 
 `STORE_MEMORY=1` and `NODE_VERSION=22` are already set in `netlify.toml`.

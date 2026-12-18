@@ -1,5 +1,7 @@
 /** Verify serverless/env-seed mode (e.g. Netlify): STORE_MEMORY=1 + SEED_* env passwords.
- *  Usage: node scripts/verify-netlify-mode.mjs [baseUrl] [credentialsFile] */
+ *  Usage: node scripts/verify-netlify-mode.mjs [baseUrl] [credentialsFile]
+ *  Against the deployed site, also set SEED_ADMIN_EMAIL / SEED_ORG_EMAIL / SEED_VOLUNTEER_EMAIL
+ *  to the addresses configured there (fallbacks below are placeholders). */
 import { readFileSync } from 'node:fs';
 
 const base = process.argv[2] ?? 'http://localhost:3101';
@@ -28,20 +30,20 @@ check('health endpoint', health.ok === true);
 const opps = await fetch(`${base}/api/opportunities`).then((r) => r.json()).catch(() => ({}));
 check('seeded opportunities served', Array.isArray(opps.opportunities) && opps.opportunities.length >= 6, `${opps.opportunities?.length} listings`);
 
-const vol = await login('volunteer@example.org', creds.volunteer);
+const vol = await login(process.env.SEED_VOLUNTEER_EMAIL ?? 'volunteer@example.com', creds.volunteer);
 check('env-seeded volunteer can log in', vol.status === 200 && vol.user?.role === 'volunteer', `status ${vol.status}`);
 
-const org = await login('org@example.org', creds.org);
+const org = await login(process.env.SEED_ORG_EMAIL ?? 'org@example.com', creds.org);
 check('env-seeded organization can log in', org.status === 200 && org.user?.role === 'org_admin', `status ${org.status}`);
 
-const admin = await login('admin@example.org', creds.admin);
+const admin = await login(process.env.SEED_ADMIN_EMAIL ?? 'admin@example.com', creds.admin);
 check('env-seeded admin can log in', admin.status === 200 && admin.user?.role === 'platform_admin', `status ${admin.status}`);
 
 const passportRes = await fetch(`${base}/api/passport/demo-volunteer-netlify`);
 const passport = await passportRes.json().catch(() => ({}));
 check(
   'seeded passport: 4 verified hours, no email leak',
-  passportRes.status === 200 && passport.passport?.totalVerifiedHours === 4 && !JSON.stringify(passport).includes('@example.org'),
+  passportRes.status === 200 && passport.passport?.totalVerifiedHours === 4 && !JSON.stringify(passport).includes('@example.'),
   `hours=${passport.passport?.totalVerifiedHours}`,
 );
 
