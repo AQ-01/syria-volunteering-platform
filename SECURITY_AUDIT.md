@@ -1,4 +1,4 @@
-# Security Audit — Syria Volunteering Platform (Spec Phase 6)
+# Security Audit — Himma (همة) / Syria Volunteering Platform (Spec Phase 6)
 
 Date: 2026-12-16 · Scope: application code in this repository, local/demo runtime, Postgres migration.
 Method: code review against spec §7 checklist + automated tests (`npm test`, 21 passing) + production build + HTTP smoke test (21/21 checks) + `npm audit`.

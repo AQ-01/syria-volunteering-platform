@@ -1,4 +1,4 @@
-# Syria Volunteering Platform
+# Himma (همة) — Syria Volunteering Platform
 
 A secure, bilingual (**Arabic-first RTL** default, **English LTR**), mobile-first web app that centralizes volunteering opportunities across Syria's 14 governorates (plus Remote/Diaspora) in one verified platform — replacing fragmented WhatsApp/Telegram coordination.
 

@@ -1,8 +1,8 @@
 {
-  "name": "volunteering-app-for-syria",
+  "name": "himma-syria-volunteering",
   "version": "1.0.0",
   "private": true,
-  "description": "Syria Volunteering Platform — secure bilingual (Arabic-first RTL) volunteering hub",
+  "description": "Himma (همة) — Syria Volunteering Platform — secure bilingual (Arabic-first RTL) volunteering hub",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,4 +1,4 @@
--- Syria Volunteering Platform — initial PostgreSQL migration (spec §5) + RLS (§6.2/§7).
+-- Himma (همة) — initial PostgreSQL migration (spec §5) + RLS (§6.2/§7).
 -- Apply with: psql "$DATABASE_URL" -f drizzle/0000_init.sql   (or via your migration runner)
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 

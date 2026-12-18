@@ -1,5 +1,5 @@
 {
-  "app": { "name": "تطوع سوريا", "tagline": "منصة موثّقة لكل فرص التطوع في سوريا" },
+  "app": { "name": "همة", "tagline": "منصة موثّقة لكل فرص التطوع في سوريا" },
   "nav": { "home": "الرئيسية", "opportunities": "الفرص", "rewards": "المكافآت", "dashboard": "لوحتي", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج", "language": "English" },
   "home": {
     "heroTitle": "تطوّع حيث تُحتاج أكثر",

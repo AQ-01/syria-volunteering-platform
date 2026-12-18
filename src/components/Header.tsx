@@ -25,7 +25,7 @@ export default function Header({ locale, user }: { locale: string; user: HeaderU
     <header className="no-print sticky top-0 z-40 bg-syria-forest text-white shadow-syria">
       <div className="max-w-6xl mx-auto px-gutter flex flex-wrap items-center gap-2 py-3">
         <Link href={base} className="font-bold text-lg me-4 text-white hover:text-syria-gold-cream">
-          {locale === 'ar' ? 'تطوع سوريا' : 'Syria Volunteering'}
+          {locale === 'ar' ? 'همة' : 'Himma'}
         </Link>
         <nav className="flex flex-wrap items-center gap-1" aria-label="Primary">
           <Link className={`${linkCls} text-white hover:bg-white/10`} href={base}>{t('home')}</Link>

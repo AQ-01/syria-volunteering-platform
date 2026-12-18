@@ -1,5 +1,5 @@
 {
-  "app": { "name": "Syria Volunteering", "tagline": "One verified platform for every volunteering opportunity in Syria" },
+  "app": { "name": "Himma", "tagline": "One verified platform for every volunteering opportunity in Syria" },
   "nav": { "home": "Home", "opportunities": "Opportunities", "rewards": "Rewards", "dashboard": "My Dashboard", "login": "Log in", "register": "Sign up", "logout": "Log out", "language": "العربية" },
   "home": {
     "heroTitle": "Volunteer where it matters most",

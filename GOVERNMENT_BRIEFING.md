@@ -1,6 +1,6 @@
-# Syria Volunteering Platform — Official Briefing Report
+# Himma (همة) — Official Briefing Report
 
-**منصة تطوع سوريا الموثّقة — تقرير تعريفي رسمي**
+**منصة همة الموثّقة — تقرير تعريفي رسمي**
 Version 1.0 · 16 December 2026 · Status: **working prototype, fully demonstrable today** · Language of the application: Arabic first (RTL), English second (LTR)
 
 ---
@@ -29,6 +29,10 @@ This platform replaces that fragmentation with one verified hub:
 - **Verified organizations only** can publish publicly (platform-admin approval gate).
 - **Verified activity**: hours count only when the organization confirms attendance — never self-reported.
 - **A portable Volunteer Passport**: a shareable, QR-verifiable public record of verified hours that universities, employers, and NGOs can check without an account.
+
+### Existing national landscape (checked December 2026)
+
+The Government of Syria already operates **«بُناة» (Bunat)** — the national digital volunteering platform launched on 11 March 2026 by the **Ministry of Administrative Development** (bunat.moad.gov.sy). Bunat connects volunteers with opportunities **inside government institutions and public bodies**, tracks applications and approved participation, and issues certificates. Himma is designed to **complement, not duplicate**, that national effort: its focus is the civil-society layer Bunat does not cover — NGOs and community initiatives, Remote/Diaspora volunteering, a QR-verifiable Volunteer Passport, and a points/rewards system for training and partner perks. The natural institutional path is therefore cooperation/integration with the national framework (and with the Ministry of Social Affairs and Labor for the NGO sector), not a competing claim. A separate volunteer platform also exists at the Ministry of Emergency and Disaster Management for emergency volunteering.
 
 ## 2. Who uses it (outside view)
 
